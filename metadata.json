@@ -1,0 +1,6 @@
+{
+  "name": "Gausia Mobile Servicing — গাউছিয়া মোবাইল সার্ভিসিং",
+  "description": "Android mobile servicing portal with free mobile repair course & components guide, Facebook shop integration, live repair status tracker, and owner management console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

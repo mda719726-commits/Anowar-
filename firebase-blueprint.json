@@ -1,0 +1,163 @@
+{
+  "entities": {
+    "ShopSettings": {
+      "title": "ShopSettings",
+      "description": "Public shop profile, contact details, and configurable Facebook Page URL.",
+      "type": "object",
+      "properties": {
+        "shopNameBn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "shopNameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "facebookUrl": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^https?://.+" },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "whatsapp": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "address": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "openingHours": { "type": "string", "minLength": 2, "maxLength": 150 },
+        "ownerNote": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopNameBn", "shopNameEn", "tagline", "facebookUrl", "phone", "address", "openingHours", "updatedAt"]
+    },
+    "CourseLesson": {
+      "title": "CourseLesson",
+      "description": "Educational lesson for the free mobile repair course and components guide.",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "titleBn": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["hardware", "power", "display", "software", "tools", "ic"] },
+        "level": { "type": "string", "enum": ["beginner", "intermediate", "advanced"] },
+        "componentKey": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "explanation": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "symptoms": { "type": "array" },
+        "checkSteps": { "type": "array" },
+        "safetyTip": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "quizQuestion": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "quizOptions": { "type": "array" },
+        "quizAnswerIndex": { "type": "number" },
+        "durationMin": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["order", "titleBn", "titleEn", "category", "level", "componentKey", "summary", "explanation", "symptoms", "checkSteps", "safetyTip", "quizQuestion", "quizOptions", "quizAnswerIndex", "durationMin", "createdAt", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Public service rate guide item for Android mobile repairs.",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "nameBn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["display", "battery", "charging", "audio", "software", "motherboard"] },
+        "priceMin": { "type": "number" },
+        "priceMax": { "type": "number" },
+        "estimatedTime": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "warranty": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["order", "nameBn", "nameEn", "category", "priceMin", "priceMax", "estimatedTime", "warranty", "createdAt", "updatedAt"]
+    },
+    "RepairTicket": {
+      "title": "RepairTicket",
+      "description": "Private admin-only repair job card containing customer PII.",
+      "type": "object",
+      "properties": {
+        "ticketCode": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 25 },
+        "deviceBrandModel": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "imeiOrSerial": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "issueCategory": { "type": "string", "enum": ["display", "battery", "charging", "audio", "software", "motherboard", "other"] },
+        "problemDescription": { "type": "string", "minLength": 2, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["received", "diagnosing", "waiting_parts", "repairing", "ready", "delivered"] },
+        "estimatedCost": { "type": "number" },
+        "advancePaid": { "type": "number" },
+        "finalCost": { "type": "number" },
+        "technicianNote": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "publicNote": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketCode", "customerName", "customerPhone", "deviceBrandModel", "issueCategory", "problemDescription", "status", "estimatedCost", "advancePaid", "finalCost", "publicNote", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "PublicTicket": {
+      "title": "PublicTicket",
+      "description": "PII-free repair status snapshot accessible by exact ticket code.",
+      "type": "object",
+      "properties": {
+        "ticketCode": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[A-Z0-9\\-]+$" },
+        "deviceBrandModel": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "issueCategory": { "type": "string", "enum": ["display", "battery", "charging", "audio", "software", "motherboard", "other"] },
+        "status": { "type": "string", "enum": ["received", "diagnosing", "waiting_parts", "repairing", "ready", "delivered"] },
+        "estimatedCost": { "type": "number" },
+        "publicNote": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketCode", "deviceBrandModel", "issueCategory", "status", "estimatedCost", "publicNote", "updatedAt"]
+    },
+    "PartItem": {
+      "title": "PartItem",
+      "description": "Spare parts inventory record for the servicing center.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["display", "battery", "charging", "ic", "audio", "glass", "other"] },
+        "compatibleModel": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "quantity": { "type": "number" },
+        "minStock": { "type": "number" },
+        "buyPrice": { "type": "number" },
+        "sellPrice": { "type": "number" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "quantity", "minStock", "buyPrice", "sellPrice", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role mapping document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 150 },
+        "role": { "type": "string", "enum": ["owner", "staff"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/ShopSettings" },
+      "description": "Shop profile and configurable Facebook Page URL (singleton document 'shop')."
+    },
+    "/courses/{lessonId}": {
+      "schema": { "$ref": "#/entities/CourseLesson" },
+      "description": "Publicly readable mobile repair course lessons editable by admin."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Publicly readable Android service pricing guide editable by admin."
+    },
+    "/tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/RepairTicket" },
+      "description": "Private admin-only repair job cards containing customer PII."
+    },
+    "/publicTickets/{ticketCode}": {
+      "schema": { "$ref": "#/entities/PublicTicket" },
+      "description": "PII-free public ticket status lookup documents (get by exact code only, no public list)."
+    },
+    "/parts/{partId}": {
+      "schema": { "$ref": "#/entities/PartItem" },
+      "description": "Admin-only spare parts inventory items."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin access registry for verifying elevated shop roles."
+    }
+  }
+}
